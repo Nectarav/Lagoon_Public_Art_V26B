@@ -1,0 +1,3 @@
+filename,BC_Data,BC_Data_confidence,Crack_Data,Crack_Data_confidence,Deform_Data,Deform_Data_confidence,Deposit_Data,Deposit_Data_confidence,Detach_Data,Detach_Data_confidence,Discolor_Data,Discolor_Data_confidence,MatLoss_Data,MatLoss_Data_confidence
+coa_2004.jpg,BC_1,0.8272,Crack_2,0.5008,Deform_0,0.9999,Deposit_1,0.961,Detach_1,0.9828,Discolor_1,0.9953,MatLoss_2,0.9655
+coa_2026.jpg,BC_1,0.8872,Crack_1,0.5789,Deform_0,1.0,Deposit_2,0.7976,Detach_1,0.4933,Discolor_1,0.9748,MatLoss_1,0.9806

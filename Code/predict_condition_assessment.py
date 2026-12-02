@@ -11,10 +11,12 @@ import pandas as pd
 
 # model directories
 models_folder = "C:/Users/Owner/Documents/Lagoon_Public_Art_V26B/Code/models"
-model_path_resnet50 = os.path.join(models_folder, "condition_assessment_model_resnet152.pkl")
+model_path_resnet152 = os.path.join(models_folder, "condition_assessment_model_resnet152.pkl")
 
 # data directory
 test_data_folder = "C:/Users/Owner/Documents/Lagoon_Public_Art_V26B/Photos/Presentation_Artifacts"
+
+old_data_folder = "C:/Users/Owner/Documents/Lagoon_Public_Art_V26B/Old_Datasets/photos"
 
 transform = transforms.Compose([
 	transforms.Resize((400,400)),
@@ -42,7 +44,7 @@ class MultiHeadResNet(nn.Module):
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 # load model
-model_data = joblib.load(model_path_resnet50)
+model_data = joblib.load(model_path_resnet152)
 attributes = model_data['attributes']
 class_names = model_data['class_names']
 
@@ -61,7 +63,7 @@ def open_data(path):
         img_tensors.append(transform(img))
     return filenames, img_tensors
 
-filenames, test_data = open_data(test_data_folder)
+filenames, test_data = open_data(old_data_folder)
 
 def predict(model, img_tensors, batch_size=16):
     all_preds = []   # list of (batch, 7) index tensors
@@ -91,6 +93,6 @@ for i, fname in enumerate(filenames):
     rows.append(row)
 
 df = pd.DataFrame(rows)
-out_path = os.path.join(models_folder, 'venetian_artifacts_predictions_presentation.csv')
+out_path = os.path.join(models_folder, 'CSV_Results/old_data_predictions.csv')
 df.to_csv(out_path, index=False)
 df.head()
