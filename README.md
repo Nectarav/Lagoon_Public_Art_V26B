@@ -1,2 +1,1 @@
-Artifact ID's are consistent with prior research: ISLAND\_NAME.RIZZI\_INDEX
-
+[Condition_Assessment_Pipeline.pdf](https://github.com/user-attachments/files/36231521/Condition_Assessment_Pipeline.pdf)
